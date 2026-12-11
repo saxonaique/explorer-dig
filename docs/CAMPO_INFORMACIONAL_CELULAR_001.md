@@ -87,3 +87,28 @@ La primera pregunta experimental pasa a ser qué regímenes dinámicos produce e
 **Interpretación provisional:** la primera parametrización se autoamortigua. La variable de entropía cae desde 0,08 hasta aproximadamente 0,0025, reduciendo la amplitud de perturbación. El acoplamiento conserva correlación espacial apreciable, pero no se observa en esta prueba una emergencia inequívoca de núcleos o estructuras diferenciadas. No se concluye que el modelo sea incapaz de producirlas: el resultado corresponde únicamente a esta configuración y duración.
 
 **Siguiente cuestión experimental:** determinar si la caída de actividad es una propiedad robusta de estas reglas o consecuencia de la relación entre actualización de entropía y amplitud de perturbación. Cambiar una sola regla o parámetro por campaña, manteniendo una ejecución de referencia intacta para comparar.
+
+
+## 11. Segunda prueba — reducción de la entropía inicial
+
+**Cambio único:** se reduce la entropía inicial de 0,08 a 0,04 (50 %). Se mantienen sin cambios la matriz 32 × 32, la semilla 42, los 2.000 pasos y todos los demás parámetros y reglas. El cambio queda aplicado como valor predeterminado en `experiments/field_cellular/field.py`. La prueba 001 permanece documentada como referencia histórica.
+
+**Resultados de la reproducción de las reglas:**
+
+| Paso | Entropía media | Actividad media |
+|---:|---:|---:|
+| 1 | 0,038822 | 0,010543 |
+| 10 | 0,029805 | 0,008821 |
+| 100 | 0,004975 | 0,003571 |
+| 500 | 0,002557 | 0,002646 |
+| 1.000 | 0,002528 | 0,002466 |
+| 1.500 | 0,002563 | 0,002618 |
+| 2.000 | 0,002534 | 0,002561 |
+
+**Comparación e interpretación:** reducir a la mitad la entropía inicial reduce la actividad y la entropía durante la fase inicial. Sin embargo, a partir de aproximadamente 500 pasos la trayectoria converge prácticamente al mismo régimen de actividad baja observado en la prueba 001. Al paso 2.000, las medias coinciden con la referencia dentro de la precisión numérica mostrada.
+
+El resultado indica que el valor inicial modifica principalmente el transitorio, pero no elimina la autoamortiguación ni cambia apreciablemente el régimen final. Esto refuerza la hipótesis de que el comportamiento está determinado por la regla dinámica que hace evolucionar la entropía hacia la actividad, y no simplemente por el valor inicial elegido.
+
+**Limitación:** ejecución reproducida directamente a partir del algoritmo en esta sesión; no equivale a una ejecución de CI de GitHub. No se ha modificado ninguna otra regla ni se han añadido fluctuaciones o variables.
+
+**Veredicto provisional:** bajar la entropía inicial a la mitad no resuelve la ralentización. La siguiente investigación debe centrarse en la ley de actualización de la entropía y su acoplamiento con la perturbación, sin cambiarla hasta que se decida el siguiente experimento.
