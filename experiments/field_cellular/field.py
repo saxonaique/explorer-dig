@@ -10,7 +10,7 @@ it is NOT Shannon, von Neumann or thermodynamic entropy.
 from __future__ import annotations
 
 from dataclasses import dataclass, asdict
-from typing import Literal
+from typing import Literal, Optional, List
 import json
 import numpy as np
 
@@ -36,7 +36,7 @@ class FieldConfig:
 class InformationalField:
     """A 2-D field of autonomous, communicating informational cells."""
 
-    def __init__(self, config: FieldConfig | None = None):
+    def __init__(self, config: Optional[FieldConfig] = None):
         self.config = config or FieldConfig()
         c = self.config
         if c.rows < 2 or c.cols < 2:
@@ -116,7 +116,7 @@ class InformationalField:
             "neighbour_correlation": corr_num / corr_den if corr_den > 1e-12 else 0.0,
         }
 
-    def run(self, steps: int, window: int = 100) -> list[dict]:
+    def run(self, steps: int, window: int = 100) -> List[dict]:
         """Run continuously and return one observation per exploration window."""
         if steps < 0 or window < 1:
             raise ValueError("steps must be >= 0 and window must be >= 1.")
