@@ -33,7 +33,7 @@ Parámetros comunes: 40 células iniciales, capacidad máxima 128, 600 pasos, at
 ### Resultados
 
 - Las diez ejecuciones alcanzaron 128 células.
-- Nacimientos constituidos: entre 428 y 450 por simulación; media 439.
+- Nacimientos constituidos: 88 por simulación (40 células iniciales hasta el límite de 128).
 - Interacciones registradas: entre 2.344 y 2.363; media 2.356.
 - No hubo extinción.
 - El análisis de componentes espaciales con radio diagnóstico 0.04 encontró varias agrupaciones en todas las semillas, junto con células o grupos pequeños.
