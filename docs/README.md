@@ -23,6 +23,7 @@ Estos motores se conservan como originales. Las campañas comparativas deben ide
 - [Experimento lógico 001](EXPERIMENTO_LOGICO_001.md): comparación de OR, AND y XOR en constitución recursiva de nuevas células.
 - [Experimento lógico 002](EXPERIMENTO_LOGICO_002.md): permanencia condicionada por la novedad de los resultados; comparación de supervivencia de poblaciones OR, AND y XOR.
 - [Experimento lógico 003](EXPERIMENTO_LOGICO_003.md): distribución de la producción de novedades entre células vivas y a lo largo de toda la historia de una población XOR.
+- [Experimento lógico 004](EXPERIMENTO_LOGICO_004.md): intervención mediante retirada aleatoria o selectiva de productores para evaluar la resiliencia de la población XOR.
 
 Esta línea no modifica ni sustituye los motores fundacionales del Explorer. Los experimentos lógicos 001 y 002 son simulaciones exploratorias independientes del motor matricial; sus reglas son provisionales y no constituyen principios DIG.
 
