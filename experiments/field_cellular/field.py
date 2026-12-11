@@ -26,7 +26,7 @@ class FieldConfig:
     memory_rate: float = 0.035   # how quickly memory follows cell state
     memory_pull: float = 0.025   # influence of own memory on state
     entropy_rate: float = 0.04   # adaptation rate of local entropy variable
-    entropy_base: float = 0.08   # initial local entropy level
+    entropy_base: float = 0.04   # initial local entropy level (halved from 0.08)
     perturbation: float = 0.06   # amplitude of entropy-modulated perturbations
     state_relaxation: float = 0.01
     boundary: Boundary = "wrap"
@@ -45,7 +45,6 @@ class InformationalField:
             raise ValueError("boundary must be 'wrap' or 'reflect'.")
         self.rng = np.random.default_rng(c.seed)
         shape = (c.rows, c.cols)
-        # Each cell starts with its own state, memory and entropy variable.
         self.state = self.rng.normal(0.0, 0.025, shape)
         self.memory = self.state.copy()
         self.entropy = np.full(shape, c.entropy_base, dtype=float)
@@ -70,27 +69,21 @@ class InformationalField:
         old = self.state
         neighbour_mean = self._neighbour_mean(old)
         communication = neighbour_mean - old
-
-        # A cell is influenced by its own memory and by neighbouring cells.
         noise = self.rng.normal(0.0, 1.0, old.shape)
         drive = (c.coupling * communication
                  + c.memory_pull * (self.memory - old)
                  - c.state_relaxation * old
                  + c.perturbation * np.sqrt(np.maximum(self.entropy, 0.0)) * noise)
         new_state = np.clip(old + drive, -1.0, 1.0)
-
         activity = np.abs(new_state - old)
-        # Local entropy-like variable tracks activity and relaxes toward it.
         new_entropy = np.clip(
             self.entropy + c.entropy_rate * (activity - self.entropy),
             0.0, 1.0
         )
-        # Each cell updates its own memory; no shared/global memory is imposed.
         new_memory = np.clip(
             self.memory + c.memory_rate * (new_state - self.memory),
             -1.0, 1.0
         )
-
         self.state = new_state
         self.memory = new_memory
         self.entropy = new_entropy
@@ -99,7 +92,6 @@ class InformationalField:
         return self.observe()
 
     def observe(self) -> dict:
-        """Global and local diagnostics; no structures are pre-labelled."""
         s = self.state
         n = self._neighbour_mean(s)
         corr_num = float(np.mean((s - s.mean()) * (n - n.mean())))
@@ -117,7 +109,6 @@ class InformationalField:
         }
 
     def run(self, steps: int, window: int = 100) -> List[dict]:
-        """Run continuously and return one observation per exploration window."""
         if steps < 0 or window < 1:
             raise ValueError("steps must be >= 0 and window must be >= 1.")
         windows = []
@@ -130,7 +121,6 @@ class InformationalField:
         return windows
 
     def snapshot(self) -> dict:
-        """Capture a complete field state for later comparison or resumption."""
         return {
             "config": asdict(self.config),
             "step": self.step_count,
