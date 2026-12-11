@@ -67,3 +67,23 @@ La primera pregunta experimental pasa a ser qué regímenes dinámicos produce e
 ## 9. Estado
 
 **Prototipo 0.1 implementado en rama `field-cellular-prototype-001`.** No integrado en la rama principal. Próximo paso: ejecutar los tests y una primera campaña controlada con semillas fijas; después, explorar parámetros uno por uno y conservar ventanas y snapshots para comparar trayectorias.
+
+
+## 10. Primera prueba — ejecución de referencia 001
+
+**Configuración:** matriz 32 × 32 (1.024 celdas), 2.000 pasos, semilla 42, acoplamiento 0,18, tasa de memoria 0,035, influencia de memoria 0,025, tasa de entropía 0,04, entropía inicial 0,08, perturbación 0,06 y relajación 0,01. Bordes periódicos.
+
+**Resultados observados al paso 2.000:**
+
+- Media de Entropía DIG provisional: 0,002534.
+- Actividad media en el último paso: 0,002561.
+- Desviación típica del estado: 0,005568.
+- Correlación espacial con la media de vecinas: 0,453584.
+- La entropía y la actividad caen con rapidez durante los primeros ~200 pasos y después permanecen en un régimen bajo pero no nulo.
+- La imagen de contraste muestra variaciones espaciales residuales en estado, memoria y entropía; la imagen con escala fija [-1,1] / [0,1] parecía casi uniforme y no era adecuada para inspección visual de amplitudes pequeñas.
+
+**Comprobaciones reproducidas:** misma semilla produce los mismos estados; las variables permanecen dentro de sus límites; las dimensiones de las matrices coinciden; y el campo cambia respecto al estado inicial. Estas comprobaciones se ejecutaron sobre una reproducción directa de las reglas del prototipo en esta sesión; no equivalen a una ejecución de CI de GitHub.
+
+**Interpretación provisional:** la primera parametrización se autoamortigua. La variable de entropía cae desde 0,08 hasta aproximadamente 0,0025, reduciendo la amplitud de perturbación. El acoplamiento conserva correlación espacial apreciable, pero no se observa en esta prueba una emergencia inequívoca de núcleos o estructuras diferenciadas. No se concluye que el modelo sea incapaz de producirlas: el resultado corresponde únicamente a esta configuración y duración.
+
+**Siguiente cuestión experimental:** determinar si la caída de actividad es una propiedad robusta de estas reglas o consecuencia de la relación entre actualización de entropía y amplitud de perturbación. Cambiar una sola regla o parámetro por campaña, manteniendo una ejecución de referencia intacta para comparar.
