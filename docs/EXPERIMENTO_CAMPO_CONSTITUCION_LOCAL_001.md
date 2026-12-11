@@ -4,7 +4,7 @@
 **Documentación:** ChatGPT  
 **Fecha:** 2026-12-11  
 **Rama:** `field-cellular-constitution-001`  
-**Estado:** primer prototipo ejecutable; pendiente de campaña reproducible de resultados.
+**Estado:** prototipo ejecutable; primera ejecución completada; reglas provisionales.
 
 ## 1. Objetivo
 
@@ -28,18 +28,58 @@ Se utiliza XOR componente a componente como operador sustituible. Solo se consti
 
 Las interacciones son locales: solo se consideran pares dentro de un radio configurable. Una célula participa como máximo en un intento por paso. Se establece un máximo de nacimientos por paso y un máximo total de células como protecciones computacionales.
 
-## 4. Qué se ha separado
+## 4. Primera ejecución de referencia
+
+Configuración por defecto, semilla 42, 24 células iniciales, 12 bits por configuración, radio 0,22, probabilidad de interacción 0,35, máximo de 8 nacimientos por paso, máximo de 1.000 células y 100 pasos.
+
+| Paso | Células totales | Nacimientos en ese paso | Células nacidas reutilizadas como progenitoras | Profundidad máxima |
+|---:|---:|---:|---:|---:|
+| 1 | 28 | 4 | 0 | 1 |
+| 2 | 31 | 3 | 1 | 2 |
+| 5 | 36 | 1 | 4 | 2 |
+| 10 | 56 | 6 | 15 | 4 |
+| 20 | 101 | 7 | 46 | 6 |
+| 30 | 181 | 8 | 105 | 9 |
+| 50 | 341 | 8 | 217 | 12 |
+| 75 | 541 | 8 | 348 | 15 |
+| 100 | 741 | 8 | 462 | 17 |
+
+Al paso 100:
+- 717 células nuevas constituidas.
+- 741 configuraciones únicas registradas.
+- 1.109 interacciones intentadas.
+- 392 resultados rechazados porque su configuración ya existía.
+- 462 células nacidas durante la ejecución ya habían vuelto a intervenir como progenitoras.
+- La cadena de constitución más profunda alcanzó 17 generaciones.
+
+Los valores son los de una ejecución reproducible de la lógica del motor con semilla 42; no son resultados de CI ni una validación independiente.
+
+## 5. Comprobaciones funcionales
+
+Se comprobaron cuatro propiedades:
+1. Misma semilla y parámetros producen el mismo historial de nacimientos.
+2. Las células constituidas tienen configuraciones que no estaban presentes previamente.
+3. Células nuevas pueden volver a actuar como progenitoras y producir cadenas de más de una generación.
+4. El límite máximo de población se respeta y las posiciones permanecen dentro del espacio periódico.
+
+Las cuatro comprobaciones pasaron en la ejecución de verificación. Esto no sustituye una campaña amplia de pruebas ni una revisión independiente del código.
+
+## 6. Qué se ha separado
 
 - **Constitución:** una interacción puede añadir una entidad con configuración nueva.
 - **Reproducción por copia:** no está implementada en este motor.
 - **Evolución colectiva:** no se han añadido todavía fusión, disolución, muerte ni clústeres.
 - **Persistencia:** las nuevas células permanecen en esta primera versión; esto permite que participen de nuevo, pero no prueba persistencia frente a mecanismos de desaparición, que aún no existen.
 
-## 5. Instrumentos de observación
+## 7. Interpretación y problemas detectados
 
-El motor registra población total, configuraciones únicas, nacimientos por paso y acumulados, pares candidatos, interacciones exitosas, resultados repetidos rechazados, células nacidas reutilizadas como progenitoras y profundidad máxima de la cadena de constitución.
+El resultado cambia cualitativamente respecto al campo escalar 0.1: la población aumenta, aparecen configuraciones nuevas y algunas de las células constituidas vuelven a intervenir en interacciones posteriores. La constitución ya no es una operación aislada de dos pasos; puede encadenarse.
 
-## 6. Limitaciones y riesgos
+También aparece un crecimiento rápido: la tasa llega al límite de ocho nacimientos por paso en fases posteriores. Como todavía no hay desaparición, fusión ni coste asociado a mantener entidades, la población se acumula.
+
+Además, la búsqueda de pares candidatos compara todas las parejas de células. En el paso 100 se registraron 165.309 pares candidatos. Este coste computacional crecerá con la población y deberá optimizarse antes de ampliar mucho las simulaciones.
+
+## 8. Limitaciones y riesgos
 
 1. XOR es una regla de prueba escogida por el investigador; no se deriva de DIG.
 2. El criterio de novedad global (resultado no presente previamente) es una decisión operacional.
@@ -47,13 +87,14 @@ El motor registra población total, configuraciones únicas, nacimientos por pas
 4. No hay muerte ni pérdida de entidades, por lo que la población solo puede crecer.
 5. La configuración binaria es una representación inicial simple, no una afirmación sobre la naturaleza de la información.
 6. La dinámica espacial y la tasa de nacimiento dependen de parámetros que deberán someterse a pruebas de sensibilidad.
+7. La alta tasa de constitución puede reflejar tanto la regla elegida como la ausencia de mecanismos de limitación; no debe interpretarse como una propiedad del campo natural.
 
-## 7. Veredicto inicial
+## 9. Veredicto
 
-La arquitectura ya representa los elementos necesarios para ensayar constitución local: identidad de célula, configuración, localización, incorporación sin consumir progenitores y reutilización posterior. Esto es un avance de implementación, no todavía evidencia de que la regla sea adecuada ni de que el campo produzca organizaciones emergentes.
+**Avance de implementación y comportamiento observado:** el campo ya puede constituir células adicionales mediante interacciones locales, mantener las células progenitoras y permitir que las nuevas células participen en interacciones posteriores. La primera ejecución muestra una cadena de constitución y un crecimiento sustancial de configuraciones.
 
-El resultado empírico debe establecerse ejecutando el código y sus pruebas. No se atribuyen aquí cifras de simulación que no hayan sido verificadas.
+**No demostrado:** que XOR sea una regla adecuada, que este mecanismo describa la naturaleza, que las configuraciones formen organizaciones estables o que exista un equilibrio poblacional. El crecimiento sin desaparición es una consecuencia esperable de las reglas actuales.
 
-## 8. Siguiente trabajo
+## 10. Siguiente trabajo
 
-Ejecutar pruebas reproducibles con varias semillas, medir el crecimiento de población y la reutilización de células nuevas, comprobar saturación del espacio de configuraciones y observar cómo cambian los resultados al sustituir el operador o modificar la regla de localización. Mantener esta variante aislada del motor anterior.
+El siguiente experimento debe investigar el crecimiento excesivo sin introducir todavía clústeres predefinidos: comparar alternativas de interacción y de admisión de nuevas configuraciones, y medir si puede aparecer una dinámica de constitución menos saturante. Mantener esta variante aislada del motor anterior. No añadir muerte, fusión ni disolución sin separar y medir primero sus efectos.
