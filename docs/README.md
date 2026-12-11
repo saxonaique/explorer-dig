@@ -20,8 +20,10 @@ Estos motores se conservan como originales. Las campañas comparativas deben ide
 - [Motor del campo](../experiments/field_cellular/field.py): implementación ajustable con ventanas de observación y snapshots.
 - [Tests iniciales](../experiments/field_cellular/test_field.py): pruebas de dimensiones, reproducibilidad, evolución y límites numéricos.
 - [Informe de diseño 001](CAMPO_INFORMACIONAL_CELULAR_001.md): objetivo, método, decisiones provisionales, límites y estado.
+- [Experimento lógico 001](EXPERIMENTO_LOGICO_001.md): comparación de OR, AND y XOR en constitución recursiva de nuevas células.
+- [Experimento lógico 002](EXPERIMENTO_LOGICO_002.md): permanencia condicionada por la novedad de los resultados; comparación de supervivencia de poblaciones OR, AND y XOR.
 
-Esta línea no modifica ni sustituye los motores fundacionales del Explorer. El prototipo está en una rama experimental y todavía no dispone de resultados empíricos validados.
+Esta línea no modifica ni sustituye los motores fundacionales del Explorer. Los experimentos lógicos 001 y 002 son simulaciones exploratorias independientes del motor matricial; sus reglas son provisionales y no constituyen principios DIG.
 
 ## Protocolos y gestión
 
