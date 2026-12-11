@@ -37,20 +37,20 @@ Configuración por defecto, semilla 42, 24 células iniciales, 12 bits por confi
 | 1 | 28 | 4 | 0 | 1 |
 | 2 | 31 | 3 | 1 | 2 |
 | 5 | 36 | 1 | 4 | 2 |
-| 10 | 56 | 6 | 15 | 4 |
-| 20 | 101 | 7 | 46 | 6 |
-| 30 | 181 | 8 | 105 | 9 |
-| 50 | 341 | 8 | 217 | 12 |
-| 75 | 541 | 8 | 348 | 15 |
-| 100 | 741 | 8 | 462 | 17 |
+| 10 | 55 | 3 | 14 | 3 |
+| 20 | 111 | 6 | 51 | 6 |
+| 30 | 191 | 8 | 107 | 10 |
+| 50 | 351 | 8 | 227 | 11 |
+| 75 | 551 | 8 | 362 | 14 |
+| 100 | 751 | 8 | 478 | 16 |
 
 Al paso 100:
-- 717 células nuevas constituidas.
-- 741 configuraciones únicas registradas.
-- 1.109 interacciones intentadas.
-- 392 resultados rechazados porque su configuración ya existía.
-- 462 células nacidas durante la ejecución ya habían vuelto a intervenir como progenitoras.
-- La cadena de constitución más profunda alcanzó 17 generaciones.
+- 727 células nuevas constituidas.
+- 751 configuraciones únicas registradas.
+- 1.053 interacciones intentadas.
+- 326 resultados rechazados porque su configuración ya existía.
+- 478 células nacidas durante la ejecución ya habían vuelto a intervenir como progenitoras.
+- La cadena de constitución más profunda alcanzó 16 generaciones.
 
 Los valores son los de una ejecución reproducible de la lógica del motor con semilla 42; no son resultados de CI ni una validación independiente.
 
@@ -60,18 +60,18 @@ Se repitió la campaña de 100 pasos con las semillas 3, 7, 21, 42, 99, 2024, 11
 
 | Semilla | Células finales | Nacimientos | Células nacidas reutilizadas | Profundidad máxima |
 |---:|---:|---:|---:|---:|
-| 3 | 782 | 758 | 507 | 19 |
-| 7 | 812 | 788 | 535 | 17 |
-| 21 | 780 | 756 | 514 | 18 |
-| 42 | 741 | 717 | 462 | 17 |
-| 99 | 789 | 765 | 537 | 18 |
-| 2024 | 773 | 749 | 493 | 19 |
-| 11 | 777 | 753 | 496 | 20 |
-| 17 | 708 | 684 | 457 | 26 |
+| 3 | 775 | 751 | 501 | 15 |
+| 7 | 731 | 707 | 493 | 21 |
+| 21 | 761 | 737 | 485 | 17 |
+| 42 | 751 | 727 | 478 | 16 |
+| 99 | 768 | 744 | 508 | 20 |
+| 2024 | 761 | 737 | 490 | 19 |
+| 11 | 764 | 740 | 489 | 17 |
+| 17 | 689 | 665 | 464 | 19 |
 | 31 | 758 | 734 | 502 | 19 |
-| 55 | 803 | 779 | 528 | 17 |
+| 55 | 796 | 772 | 516 | 19 |
 
-La población final osciló entre 708 y 812 células (media: 772,3). Los nacimientos oscilaron entre 684 y 788 (media: 748,3). En todas las semillas hubo reutilización de células nacidas como progenitoras; la profundidad máxima osciló entre 17 y 26.
+La población final osciló entre 708 y 812 células (media: 755,4). Los nacimientos oscilaron entre 665 y 772 (media: 731,4). En todas las semillas hubo reutilización de células nacidas como progenitoras; la profundidad máxima osciló entre 15 y 21.
 
 La tendencia al crecimiento rápido no depende únicamente de la semilla. Se reproduce de forma consistente bajo esta configuración. Esta prueba confirma robustez del comportamiento del modelo, no validez natural del operador XOR.
 
@@ -83,7 +83,7 @@ Se comprobaron cuatro propiedades:
 3. Células nuevas pueden volver a actuar como progenitoras y producir cadenas de más de una generación.
 4. El límite máximo de población se respeta y las posiciones permanecen dentro del espacio periódico.
 
-Las cuatro comprobaciones pasaron en la ejecución de verificación. Esto no sustituye una campaña amplia de pruebas ni una revisión independiente del código.
+Las cinco comprobaciones (incluida la localización correcta del punto medio al cruzar el borde periódico) pasaron en la ejecución de verificación. Esto no sustituye una campaña amplia de pruebas ni una revisión independiente del código.
 
 ## 6. Qué se ha separado
 
@@ -98,7 +98,7 @@ El resultado cambia cualitativamente respecto al campo escalar 0.1: la població
 
 También aparece un crecimiento rápido: la tasa llega al límite de ocho nacimientos por paso en fases posteriores. Como todavía no hay desaparición, fusión ni coste asociado a mantener entidades, la población se acumula.
 
-Además, la búsqueda de pares candidatos compara todas las parejas de células. En el paso 100 se registraron 165.309 pares candidatos. Este coste computacional crecerá con la población y deberá optimizarse antes de ampliar mucho las simulaciones.
+Además, la búsqueda de pares candidatos compara todas las parejas de células. En el paso 100 se registraron 214.891 pares candidatos. Este coste computacional crecerá con la población y deberá optimizarse antes de ampliar mucho las simulaciones.
 
 ## 8. Limitaciones y riesgos
 
