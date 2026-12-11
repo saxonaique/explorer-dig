@@ -1,5 +1,5 @@
 import unittest
-from constitution import ConstitutionConfig, ConstitutiveField
+from constitution import Cell, ConstitutionConfig, ConstitutiveField
 
 
 class TestConstitutiveField(unittest.TestCase):
@@ -28,6 +28,14 @@ class TestConstitutiveField(unittest.TestCase):
         f.run(25)
         self.assertGreater(f.observe()["born_cells_reused_as_parents"], 0)
         self.assertGreater(f.max_birth_depth(), 1)
+
+    def test_periodic_midpoint_uses_short_path(self):
+        f = ConstitutiveField(ConstitutionConfig(position_jitter=0.0))
+        a = Cell(100, (0,), 0.99, 0.50, 0)
+        b = Cell(101, (1,), 0.01, 0.50, 0)
+        x, y = f._midpoint_position(a, b)
+        self.assertLess(min(abs(x), 1.0 - abs(x)), 1e-12)
+        self.assertAlmostEqual(y, 0.50)
 
     def test_spatial_and_population_bounds(self):
         f = ConstitutiveField(ConstitutionConfig(max_cells=40, max_births_per_step=4))
