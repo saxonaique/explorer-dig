@@ -80,6 +80,25 @@ class ConstitutiveField:
         dy = min(abs(a.y - b.y), 1.0 - abs(a.y - b.y))
         return (dx * dx + dy * dy) ** 0.5
 
+    def _midpoint_position(self, a: Cell, b: Cell) -> tuple[float, float]:
+        """Midpoint along the shortest path on the periodic domain."""
+        dx, dy = b.x - a.x, b.y - a.y
+        if dx > 0.5:
+            dx -= 1.0
+        elif dx < -0.5:
+            dx += 1.0
+        if dy > 0.5:
+            dy -= 1.0
+        elif dy < -0.5:
+            dy += 1.0
+        x = a.x + dx / 2.0 + self.rng.uniform(
+            -self.config.position_jitter, self.config.position_jitter
+        )
+        y = a.y + dy / 2.0 + self.rng.uniform(
+            -self.config.position_jitter, self.config.position_jitter
+        )
+        return x % 1.0, y % 1.0
+
     def step(self) -> dict:
         c = self.config
         self.step_count += 1
@@ -113,10 +132,7 @@ class ConstitutiveField:
 
             # The new entity is placed near the interaction, with a small
             # random displacement. The toroidal space has no preferred centre.
-            dx = self.rng.uniform(-c.position_jitter, c.position_jitter)
-            dy = self.rng.uniform(-c.position_jitter, c.position_jitter)
-            x = (a.x + b.x) / 2.0 + dx
-            y = (a.y + b.y) / 2.0 + dy
+            x, y = self._midpoint_position(a, b)
             child = self._add_cell(result, x, y, self.step_count, (aid, bid))
             self.used_as_parent.update((aid, bid))
             self.birth_history.append({
