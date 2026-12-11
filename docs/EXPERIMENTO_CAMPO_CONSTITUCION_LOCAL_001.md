@@ -54,6 +54,27 @@ Al paso 100:
 
 Los valores son los de una ejecución reproducible de la lógica del motor con semilla 42; no son resultados de CI ni una validación independiente.
 
+## 4.1. Comprobación con diez semillas
+
+Se repitió la campaña de 100 pasos con las semillas 3, 7, 21, 42, 99, 2024, 11, 17, 31 y 55, manteniendo los parámetros por defecto.
+
+| Semilla | Células finales | Nacimientos | Células nacidas reutilizadas | Profundidad máxima |
+|---:|---:|---:|---:|---:|
+| 3 | 782 | 758 | 507 | 19 |
+| 7 | 812 | 788 | 535 | 17 |
+| 21 | 780 | 756 | 514 | 18 |
+| 42 | 741 | 717 | 462 | 17 |
+| 99 | 789 | 765 | 537 | 18 |
+| 2024 | 773 | 749 | 493 | 19 |
+| 11 | 777 | 753 | 496 | 20 |
+| 17 | 708 | 684 | 457 | 26 |
+| 31 | 758 | 734 | 502 | 19 |
+| 55 | 803 | 779 | 528 | 17 |
+
+La población final osciló entre 708 y 812 células (media: 772,3). Los nacimientos oscilaron entre 684 y 788 (media: 748,3). En todas las semillas hubo reutilización de células nacidas como progenitoras; la profundidad máxima osciló entre 17 y 26.
+
+La tendencia al crecimiento rápido no depende únicamente de la semilla. Se reproduce de forma consistente bajo esta configuración. Esta prueba confirma robustez del comportamiento del modelo, no validez natural del operador XOR.
+
 ## 5. Comprobaciones funcionales
 
 Se comprobaron cuatro propiedades:
