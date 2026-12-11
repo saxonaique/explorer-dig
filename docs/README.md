@@ -14,6 +14,15 @@ Este índice describe la organización actual del repositorio. No implica que to
 
 Estos motores se conservan como originales. Las campañas comparativas deben identificar expresamente cuál de ellos utilizan y no confundirlos con versiones experimentales posteriores.
 
+## Nueva línea experimental — Campo informacional celular
+
+- [Prototipo 0.1](../experiments/field_cellular/README.md): matriz de celdas autónomas con estado, memoria, entropía DIG provisional e interacción local.
+- [Motor del campo](../experiments/field_cellular/field.py): implementación ajustable con ventanas de observación y snapshots.
+- [Tests iniciales](../experiments/field_cellular/test_field.py): pruebas de dimensiones, reproducibilidad, evolución y límites numéricos.
+- [Informe de diseño 001](CAMPO_INFORMACIONAL_CELULAR_001.md): objetivo, método, decisiones provisionales, límites y estado.
+
+Esta línea no modifica ni sustituye los motores fundacionales del Explorer. El prototipo está en una rama experimental y todavía no dispone de resultados empíricos validados.
+
 ## Protocolos y gestión
 
 - [Protocolo de documentación de Génesis DIG](PROTOCOLO_DOCUMENTACION_GENESIS_DIG.md): estados de evidencia, conservación de versiones y flujo documental.
