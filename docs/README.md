@@ -113,3 +113,6 @@ Las carpetas previstas no se crean vacías ni se mueven archivos por anticipado.
 ## Estado consolidado del programa A–D
 
 - [Estado del programa A–D y decisiones de investigación](ESTADO_CAMPO_INFORMACIONAL_A_B_C_D_001.md): resumen de resultados, límites, decisiones y siguiente etapa D-004.
+
+- [Experimento D-004: candidatos a proto-objetos](EXPERIMENTO_D_004_PROTOOBJETOS.md): 8 de 10 semillas producen configuraciones informacionalmente coherentes, diferenciadas del exterior y persistentes durante al menos 400 pasos.
+- [Código reproducible D-004](../experiments/field_cellular/experiment_D_object_candidates.py) y [resultados](../results/field-cellular/experiment_D_004.json).
