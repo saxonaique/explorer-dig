@@ -98,3 +98,8 @@ Las carpetas previstas no se crean vacías ni se mueven archivos por anticipado.
 - [Código B-003](../experiments/field_cellular/experiment_B_validation_fresh_seeds.py) y [resultados completos](../results/field-cellular/experiment_B_003.json).
 - [Experimento C-001: retroacción local](EXPERIMENTO_C_001_RETROACCION_LOCAL.md): la actividad informacional deja una huella local que modula la atracción y reorganiza los encuentros posteriores.
 - [Código C-001](../experiments/field_cellular/experiment_C_local_backreaction.py) y [resultados agregados](../results/field-cellular/experiment_C_001.json).
+
+## Etapa D — configuraciones localizadas
+
+- [Experimento D-001: configuraciones localizadas](EXPERIMENTO_D_001_CONFIGURACIONES_LOCALIZADAS.md): comparación de XOR y CTX-LOCAL, con y sin retroacción, para evaluar coherencia informacional, persistencia espacial y acoplamiento entre mecanismos.
+- [Código reproducible D-001](../experiments/field_cellular/experiment_D_localized_configurations.py) y [resultados agregados por tiempo](../results/field-cellular/experiment_D_001.json).
