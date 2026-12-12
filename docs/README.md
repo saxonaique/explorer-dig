@@ -82,3 +82,9 @@ Las carpetas previstas no se crean vacías ni se mueven archivos por anticipado.
 
 - [Experimento A-002: robustez del contexto](EXPERIMENTO_A_002_ROBUSTEZ_CONTEXTO.md): barrido de ocho radios contextuales para comprobar la estabilidad de la coherencia local.
 - [Código del barrido de radios](../experiments/field_cellular/experiment_A_context_radius_sweep.py): extensión reproducible del experimento A-001.
+
+## Etapa B — ganancia continua y modulación periódica
+
+- [Experimento B-002: ganancia continua](EXPERIMENTO_B_002_GANANCIA_CONTINUA.md): respuesta de una perturbación de dos bits bajo ganancia constante y periódica, con diez semillas y ramas control/intervención emparejadas.
+- [Código reproducible](../experiments/field_cellular/experiment_B_continuous_gain.py): agenda espacial compartida y modulación de la probabilidad de actualización de cada bit.
+- [Resultados por semilla y agregados](../results/field_cellular/experiment_B_002.json): evolución temporal, diferencias finales y separación entre grupo intervenido y exterior.
