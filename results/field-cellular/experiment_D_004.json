@@ -30,8 +30,8 @@
       "tracks": 9,
       "mean_track_snapshots": 8.7777778,
       "mean_step_jaccard": 0.9465646,
-      "mean_internal_hamming": 0.0278447,
-      "mean_external_hamming": 7.6539052,
+      "mean_internal_hamming": 0.0835443,
+      "mean_external_hamming": 7.1399641,
       "per_seed": [
         {
           "seed": 3,
@@ -80,8 +80,8 @@
       "tracks": 9,
       "mean_track_snapshots": 8.7777778,
       "mean_step_jaccard": 0.9501361,
-      "mean_internal_hamming": 0.027957,
-      "mean_external_hamming": 7.6561279,
+      "mean_internal_hamming": 0.0835443,
+      "mean_external_hamming": 7.1458238,
       "per_seed": [
         {
           "seed": 3,
