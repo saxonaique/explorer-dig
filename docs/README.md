@@ -109,3 +109,7 @@ Las carpetas previstas no se crean vacías ni se mueven archivos por anticipado.
 
 - [Experimento D-003: retroacción por novedad](EXPERIMENTO_D_003_NOVEDAD_INFORMACIONAL.md): 20 semillas nuevas; el criterio binario de novedad no activa suficiente retroacción y no supera al control de pulsos aleatorios.
 - [Código D-003](../experiments/field_cellular/experiment_D_novelty_feedback.py) y [resultados agregados](../results/field-cellular/experiment_D_003.json).
+
+## Estado consolidado del programa A–D
+
+- [Estado del programa A–D y decisiones de investigación](ESTADO_CAMPO_INFORMACIONAL_A_B_C_D_001.md): resumen de resultados, límites, decisiones y siguiente etapa D-004.
