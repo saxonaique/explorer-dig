@@ -79,3 +79,6 @@ Las carpetas previstas no se crean vacías ni se mueven archivos por anticipado.
 
 - [Experimento B-001: perturbación y modulación periódica](EXPERIMENTO_B_001_RESPUESTA_FLUCTUACIONES.md): comparación de propagación/amortiguación de una perturbación de dos bits bajo XOR y CTX-LOCAL, más barrido de periodos para una mezcla modulada entre transformaciones.
 - [Código reproducible](../experiments/field_cellular/experiment_B_fluctuation_response.py): clonación de ramas control/intervención y controles de trayectorias espaciales idénticas.
+
+- [Experimento A-002: robustez del contexto](EXPERIMENTO_A_002_ROBUSTEZ_CONTEXTO.md): barrido de ocho radios contextuales para comprobar la estabilidad de la coherencia local.
+- [Código del barrido de radios](../experiments/field_cellular/experiment_A_context_radius_sweep.py): extensión reproducible del experimento A-001.
