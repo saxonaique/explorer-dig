@@ -30,8 +30,8 @@ La correspondencia se sigue mediante la mejor coincidencia Jaccard entre grupos 
 | Trayectorias candidatas | 9 | 9 |
 | Observaciones consecutivas medias | 8,78 | 8,78 |
 | Jaccard medio entre observaciones | 0,947 | 0,950 |
-| Hamming interno medio | 0,028 | 0,028 |
-| Hamming frente al exterior | 7,654 | 7,656 |
+| Hamming interno medio | 0,084 | 0,084 |
+| Hamming frente al exterior | 7,140 | 7,146 |
 
 Los grupos candidatos empiezan con una media de 6,1 células y terminan con aproximadamente 7. Algunos persisten desde el paso 300 hasta el 1.200. En una semilla aparecen dos trayectorias candidatas distintas.
 
