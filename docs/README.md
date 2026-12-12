@@ -74,3 +74,8 @@ Las carpetas previstas no se crean vacías ni se mueven archivos por anticipado.
 - [Experimento A-001: transformación contextual](EXPERIMENTO_A_001_TRANSFORMACION_CONTEXTUAL.md): comparación de XOR con mayoría contextual local, contexto aleatorio y contexto local congelado; diez semillas, 1.200 pasos.
 - [Código reproducible](../experiments/field_cellular/experiment_A_context_transform.py): implementación de las cuatro reglas y controles emparejados.
 - [Resultados por semilla y agregados](../results/field_cellular/experiment_A_001.json): métricas de diversidad, distancias Hamming, entropía binaria por bit y controles de trayectorias espaciales.
+
+## Etapa B — respuesta de fluctuaciones
+
+- [Experimento B-001: perturbación y modulación periódica](EXPERIMENTO_B_001_RESPUESTA_FLUCTUACIONES.md): comparación de propagación/amortiguación de una perturbación de dos bits bajo XOR y CTX-LOCAL, más barrido de periodos para una mezcla modulada entre transformaciones.
+- [Código reproducible](../experiments/field_cellular/experiment_B_fluctuation_response.py): clonación de ramas control/intervención y controles de trayectorias espaciales idénticas.
