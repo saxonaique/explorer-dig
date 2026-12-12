@@ -9,7 +9,7 @@ import json
 import numpy as np
 
 SEEDS = (3, 7, 21, 42, 99, 2024, 11, 17, 31, 55)
-VARIANTS = ("base", "move", "partial", "combined")
+VARIANTS = ("base", "move", "partial", "combined")\nBITCOUNT = np.unpackbits(\n    np.arange(65536, dtype=np.uint16).view(np.uint8).reshape(-1, 2), axis=1\n).sum(axis=1).astype(np.uint8)
 
 
 def sim(seed, variant="combined", steps=600):
@@ -62,11 +62,7 @@ def sim(seed, variant="combined", steps=600):
         )
         force = np.sum(delta * weights[:, :, None], axis=1)
         if variant in ("move", "combined"):
-            similarity = np.zeros((n, n))
-            for i in range(n):
-                for j in range(n):
-                    if i != j:
-                        similarity[i, j] = 1 - int(states[i] ^ states[j]).bit_count() / 16
+            similarity = 1.0 - BITCOUNT[(states[:, None] ^ states[None, :]).astype(np.uint16)] / 16.0
             force += 0.125 * np.sum(
                 delta * np.where(near, similarity, 0.0)[:, :, None], axis=1
             )
