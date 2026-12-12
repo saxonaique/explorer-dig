@@ -88,3 +88,6 @@ Las carpetas previstas no se crean vacías ni se mueven archivos por anticipado.
 - [Experimento B-002: ganancia continua](EXPERIMENTO_B_002_GANANCIA_CONTINUA.md): respuesta de una perturbación de dos bits bajo ganancia constante y periódica, con diez semillas y ramas control/intervención emparejadas.
 - [Código reproducible](../experiments/field_cellular/experiment_B_continuous_gain.py): agenda espacial compartida y modulación de la probabilidad de actualización de cada bit.
 - [Resultados por semilla y agregados](../results/field_cellular/experiment_B_002.json): evolución temporal, diferencias finales y separación entre grupo intervenido y exterior.
+
+- [Experimento B-003: validación independiente](EXPERIMENTO_B_003_VALIDACION_INDEPENDIENTE.md): 20 semillas nuevas, tres amplitudes y nueve periodos; no confirma una frecuencia resonante estable.
+- [Código reproducible B-003](../experiments/field_cellular/experiment_B_validation_fresh_seeds.py) y [resultados completos](../results/field-cellular/experiment_B_003.json).
