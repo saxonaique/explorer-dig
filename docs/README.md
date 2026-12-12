@@ -106,3 +106,6 @@ Las carpetas previstas no se crean vacías ni se mueven archivos por anticipado.
 
 - [Experimento D-002: retroacción específica frente a pulsos aleatorios](EXPERIMENTO_D_002_RETROACCION_ESPECIFICA.md): validación con 20 semillas nuevas; muestra que la señal genérica de actividad organiza el espacio, pero aún no se demuestra una retroacción específica de la información.
 - [Código D-002](../experiments/field_cellular/experiment_D_information_specific_feedback.py) y [resultados agregados](../results/field-cellular/experiment_D_002.json).
+
+- [Experimento D-003: retroacción por novedad](EXPERIMENTO_D_003_NOVEDAD_INFORMACIONAL.md): 20 semillas nuevas; el criterio binario de novedad no activa suficiente retroacción y no supera al control de pulsos aleatorios.
+- [Código D-003](../experiments/field_cellular/experiment_D_novelty_feedback.py) y [resultados agregados](../results/field-cellular/experiment_D_003.json).
