@@ -68,3 +68,9 @@ Las carpetas previstas no se crean vacías ni se mueven archivos por anticipado.
 - [Programa experimental A–D](PLAN_EXPERIMENTAL_CAMPO_A_B_C_D_001.md): segunda transformación informacional, amplificación de fluctuaciones, retroacción y aparición de configuraciones localizadas persistentes.
 
 **Estado:** fase de construcción básica cerrada operativamente. Comienza la fase de experimentos dirigidos. XOR permanece como referencia; los motores originales no se modifican.
+
+## Etapa A — segunda transformación informacional
+
+- [Experimento A-001: transformación contextual](EXPERIMENTO_A_001_TRANSFORMACION_CONTEXTUAL.md): comparación de XOR con mayoría contextual local, contexto aleatorio y contexto local congelado; diez semillas, 1.200 pasos.
+- [Código reproducible](../experiments/field_cellular/experiment_A_context_transform.py): implementación de las cuatro reglas y controles emparejados.
+- [Resultados por semilla y agregados](../results/field_cellular/experiment_A_001.json): métricas de diversidad, distancias Hamming, entropía binaria por bit y controles de trayectorias espaciales.
