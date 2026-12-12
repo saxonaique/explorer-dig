@@ -60,3 +60,11 @@ Las carpetas previstas no se crean vacías ni se mueven archivos por anticipado.
 ---
 
 **Regla de integridad:** no mover ni sobrescribir motores originales, preregistros o resultados históricos sin una razón documentada. Los datos no se modifican para ajustarlos a la teoría.
+
+## Cierre de construcción y programa experimental A–D
+
+- [Archivo consolidado de la fase de construcción](ARCHIVO_CONSOLIDADO_CAMPO_INFORMACIONAL_001.md): reúne motores, campañas, resultados comunicados, conclusiones y límites; distingue resultados reproducibles de antecedentes provisionales.
+- [Registro crítico de perturbaciones](REGISTRO_CRITICO_PERTURBACION_001.md): conserva las pruebas preliminares y documenta por qué sus cifras no se consideran validadas.
+- [Programa experimental A–D](PLAN_EXPERIMENTAL_CAMPO_A_B_C_D_001.md): segunda transformación informacional, amplificación de fluctuaciones, retroacción y aparición de configuraciones localizadas persistentes.
+
+**Estado:** fase de construcción básica cerrada operativamente. Comienza la fase de experimentos dirigidos. XOR permanece como referencia; los motores originales no se modifican.
