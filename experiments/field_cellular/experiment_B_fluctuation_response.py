@@ -75,7 +75,7 @@ def compare_branches(seed,rule,pre_steps=400,post_steps=800):
     init=np.random.default_rng(seed)
     pos=init.random((40,2)); states=init.integers(0,65536,40,dtype=np.uint32)
     mr=np.random.default_rng(seed+2000003); ir=np.random.default_rng(seed+1000003)
-    pos,states,mr,ir=advance(pos,states,mr,ir,"xor" if rule=="xor_pre" else "ctx_local",pre_steps)
+    pos,states,mr,ir=advance(pos,states,mr,ir,rule,pre_steps)
     lab,sizes=labels_components(pos)
     largest=max(sizes); target=min(i for i in range(40) if sizes[lab[i]]==largest)
     group=np.flatnonzero(lab==lab[target]); ext=np.array([i for i in range(40) if i not in set(group)])
