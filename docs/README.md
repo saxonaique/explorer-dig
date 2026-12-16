@@ -116,3 +116,8 @@ Las carpetas previstas no se crean vacías ni se mueven archivos por anticipado.
 
 - [Experimento D-004: candidatos a proto-objetos](EXPERIMENTO_D_004_PROTOOBJETOS.md): 8 de 10 semillas producen configuraciones informacionalmente coherentes, diferenciadas del exterior y persistentes durante al menos 400 pasos.
 - [Código reproducible D-004](../experiments/field_cellular/experiment_D_object_candidates.py) y [resultados](../results/field-cellular/experiment_D_004.json).
+
+
+## Auditoría y continuidad posterior a D-004
+
+- [Registro de estado y auditoría crítica del campo 001](REGISTRO_ESTADO_Y_AUDITORIA_CAMPO_001.md): revisión estática de D-004, discrepancia en la duración mínima, análisis del sesgo de consenso de CTX-LOCAL, controles críticos y estado de verificación de D-005 a D-010. No presenta como reproducidos resultados que aún carecen de scripts y datos archivados.
